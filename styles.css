@@ -1,0 +1,333 @@
+/* ==========================================================================
+   HOMOLOGADOR CUPS A SOAT 2026 — CIRCULAR EXTERNA 047 DE 2025
+   Estética Neo-Colombiana Spatial Bento & Flowbite UI
+   ========================================================================== */
+
+:root {
+  --co-gold: #d4a017;
+  --co-gold-soft: rgba(212, 160, 23, 0.14);
+  --co-navy: #0f2c59;
+  --co-navy-mid: #1c4480;
+  --co-crimson: #9e2a2b;
+  --co-crimson-soft: rgba(158, 42, 43, 0.12);
+  --co-teal: #2b6777;
+
+  --surface-bg: #f3f5f9;
+  --surface-card: rgba(255, 255, 255, 0.86);
+  --surface-card-strong: rgba(255, 255, 255, 0.96);
+  --surface-border: rgba(15, 44, 89, 0.10);
+  --surface-border-hover: rgba(212, 160, 23, 0.45);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --dot-color: rgba(15, 44, 89, 0.06);
+  --dock-bg: rgba(255, 255, 255, 0.84);
+  --dock-shadow: 0 20px 50px -12px rgba(15, 44, 89, 0.22), 0 0 0 1px rgba(15, 44, 89, 0.08);
+}
+
+html.dark {
+  --surface-bg: #070d19;
+  --surface-card: rgba(15, 23, 42, 0.78);
+  --surface-card-strong: rgba(15, 23, 42, 0.94);
+  --surface-border: rgba(148, 163, 184, 0.14);
+  --surface-border-hover: rgba(212, 160, 23, 0.55);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --dot-color: rgba(148, 163, 184, 0.07);
+  --dock-bg: rgba(15, 23, 42, 0.86);
+  --dock-shadow: 0 22px 55px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(212, 160, 23, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(212, 160, 23, 0.10) 0%, transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(15, 44, 89, 0.11) 0%, transparent 40%),
+    radial-gradient(circle at 82% 88%, rgba(158, 42, 43, 0.08) 0%, transparent 35%),
+    radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  background-attachment: fixed;
+  min-height: 100vh;
+  padding-bottom: 6.75rem;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tricolor Colombian Luminance Beam */
+.tricolor-beam {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #d4a017 0%,
+    #eab308 46%,
+    #0f2c59 50%,
+    #1e40af 73%,
+    #9e2a2b 77%,
+    #b91c1c 100%
+  );
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+}
+
+/* Spatial Glass Surfaces */
+.glass-nav {
+  background: var(--surface-card-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.bento-card {
+  background: var(--surface-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--surface-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 28px -10px rgba(15, 44, 89, 0.08);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bento-card:hover {
+  border-color: var(--surface-border-hover);
+  box-shadow: 0 16px 36px -14px rgba(15, 44, 89, 0.16);
+}
+
+.kpi-accent-navy {
+  border-top: 3px solid var(--co-navy);
+}
+.kpi-accent-gold {
+  border-top: 3px solid var(--co-gold);
+}
+.kpi-accent-crimson {
+  border-top: 3px solid var(--co-crimson);
+}
+.kpi-accent-teal {
+  border-top: 3px solid var(--co-teal);
+}
+
+html.dark .kpi-accent-navy {
+  border-top-color: #3b82f6;
+}
+
+/* Floating Spatial Flowbite Bottom Navigation Dock */
+.bottom-dock-wrap {
+  position: fixed;
+  bottom: 1.15rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: min(96vw, 51rem);
+  justify-content: center;
+  pointer-events: none;
+}
+
+.bottom-dock {
+  pointer-events: auto;
+  background: var(--dock-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: var(--dock-shadow);
+  border-radius: 9999px;
+  padding: 0.35rem 0.5rem;
+  flex: 1;
+  max-width: 45.5rem;
+}
+
+.dock-btn {
+  position: relative;
+  border-radius: 9999px;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--text-secondary);
+}
+
+.dock-btn:hover {
+  background: rgba(15, 44, 89, 0.07);
+  color: var(--co-navy);
+}
+
+html.dark .dock-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+.dock-btn.is-active {
+  background: linear-gradient(135deg, #0f2c59 0%, #1c4480 100%);
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px -6px rgba(15, 44, 89, 0.55);
+}
+
+html.dark .dock-btn.is-active {
+  background: linear-gradient(135deg, #d4a017 0%, #b4820a 100%);
+  color: #070d19 !important;
+  box-shadow: 0 8px 22px -6px rgba(212, 160, 23, 0.5);
+}
+
+.dock-btn.is-active svg {
+  color: inherit !important;
+}
+
+.spotlight-orb {
+  pointer-events: auto;
+  width: 3.55rem;
+  height: 3.55rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #d4a017 0%, #0f2c59 58%, #9e2a2b 100%);
+  color: #ffffff;
+  box-shadow: 0 14px 32px -8px rgba(15, 44, 89, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
+}
+
+.spotlight-orb:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 18px 36px -8px rgba(212, 160, 23, 0.55);
+}
+
+/* View Pane Transition */
+.view-panel {
+  display: none;
+  animation: fadeSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.view-panel.active-view {
+  display: block;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Surgical Group Pill Selector */
+.qx-pill {
+  border: 1px solid var(--surface-border);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  transition: all 0.18s ease;
+}
+
+.qx-pill:hover {
+  border-color: var(--co-gold);
+  transform: translateY(-1px);
+}
+
+.qx-pill.is-selected {
+  background: linear-gradient(135deg, #0f2c59 0%, #1c4480 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px rgba(15, 44, 89, 0.45);
+}
+
+.qx-pill.is-special.is-selected {
+  background: linear-gradient(135deg, #9e2a2b 0%, #7f1d1d 100%);
+  box-shadow: 0 8px 18px -6px rgba(158, 42, 43, 0.45);
+}
+
+/* Interactive Table Enhancements */
+.data-table-wrap {
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.homologador-table-card {
+  position: relative;
+  left: 50%;
+  width: calc(100vw - 2rem);
+  max-width: 1800px;
+  transform: translateX(-50%);
+  scroll-margin-top: 5rem;
+}
+
+.sortable-th {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.sortable-th:hover {
+  color: var(--co-gold);
+}
+
+/* Proportion Segmented Bar for Qx Components */
+.qx-bar-segment {
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 44, 89, 0.55);
+}
+
+/* Dark-mode Flowbite overrides for crisp contrast */
+html.dark .flowbite-surface {
+  background-color: #0f172a;
+  border-color: rgba(148, 163, 184, 0.16);
+  color: #f8fafc;
+}
+
+html.dark input,
+html.dark select {
+  background-color: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #f8fafc !important;
+}
+
+html.dark table thead {
+  background-color: #111c32 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark table tbody tr {
+  border-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+html.dark table tbody tr:hover {
+  background-color: rgba(30, 58, 138, 0.22) !important;
+}
+
+@media (max-width: 640px) {
+  .bottom-dock-wrap {
+    bottom: 0.65rem;
+    width: 96vw;
+  }
+  .spotlight-orb {
+    width: 3.1rem;
+    height: 3.1rem;
+  }
+}

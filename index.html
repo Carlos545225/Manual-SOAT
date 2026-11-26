@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homologador CUPS a SOAT 2026 — Circular Externa 047</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="antialiased selection:bg-amber-300 selection:text-slate-950">
+
+  <!-- Franja Tricolor Institucional -->
+  <div class="tricolor-beam" aria-hidden="true"></div>
+
+  <!-- Flowbite Top Navbar -->
+  <nav class="glass-nav sticky top-1 z-40 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- Identidad (Solo Título) -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0F2C59] via-[#1C4480] to-[#9E2A2B] flex items-center justify-center text-amber-300 shadow-md ring-2 ring-amber-400/40">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+            HOMOLOGADOR CUPS · SOAT <span id="calendar-year">2026</span>
+          </h1>
+          <span id="data-year-badge" class="bg-rose-100 text-rose-900 text-xs font-bold px-2.5 py-0.5 rounded-full border border-rose-200 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-800">
+            TARIFAS 2026
+          </span>
+          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-0.5 rounded-full border border-amber-300 dark:bg-amber-900/40 dark:text-amber-300 dark:border-amber-700">
+            CIRCULAR 047
+          </span>
+          <span class="hidden md:inline-flex bg-blue-100 text-blue-900 text-xs font-bold px-2.5 py-0.5 rounded-full border border-blue-200 dark:bg-blue-900/40 dark:text-blue-200 dark:border-blue-800">
+            SIN REDONDEO
+          </span>
+        </div>
+      </div>
+
+      <!-- Controles Interactivos: UVB Dinámica + Liquidador Drawer + Tema -->
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <div class="flex items-center">
+          <label for="uvb-input" class="inline-flex items-center px-3 h-9 text-xs font-bold text-slate-800 bg-amber-100 border border-e-0 border-amber-300 rounded-s-lg dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700">
+            UVB $
+          </label>
+          <input
+            type="number"
+            id="uvb-input"
+            value="12110"
+            step="1"
+            min="1"
+            class="font-mono-num rounded-none bg-white border border-amber-300 text-slate-900 font-bold text-sm focus:ring-amber-500 focus:border-amber-500 block w-28 h-9 px-2.5 dark:bg-slate-900 dark:border-slate-700 dark:text-white"
+            aria-label="Valor UVB utilizado por las tarifas cargadas"
+          />
+          <button
+            type="button"
+            id="btn-reset-uvb"
+            data-tooltip-target="tt-reset-uvb"
+            class="inline-flex items-center justify-center px-2.5 h-9 text-xs font-semibold text-slate-700 bg-slate-100 border border-s-0 border-amber-300 rounded-e-lg hover:bg-amber-200/70 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700"
+            aria-label="Restaurar UVB 12110"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+          <div id="tt-reset-uvb" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-1.5 text-xs font-medium text-white bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip">
+            Restaurar $12.110
+            <div class="tooltip-arrow" data-popper-arrow></div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btn-open-drawer"
+          data-drawer-target="liquidador-drawer"
+          data-drawer-show="liquidador-drawer"
+          data-drawer-placement="right"
+          aria-controls="liquidador-drawer"
+          class="relative inline-flex items-center gap-2 px-3.5 h-9 text-xs font-bold text-white bg-[#0F2C59] hover:bg-[#1C4480] rounded-lg shadow-sm focus:ring-4 focus:ring-blue-300 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <span>Liquidador</span>
+          <span id="drawer-count-badge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 text-[11px] font-extrabold rounded-full bg-amber-400 text-slate-950 dark:bg-slate-950 dark:text-amber-300">
+            0
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-theme-toggle"
+          data-tooltip-target="tt-theme"
+          class="inline-flex items-center justify-center w-9 h-9 text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700 dark:hover:bg-slate-700"
+          aria-label="Cambiar tema"
+        >
+          <svg id="icon-sun" class="hidden w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+          </svg>
+        </button>
+        <div id="tt-theme" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-1.5 text-xs font-medium text-white bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip">
+          Modo Oscuro / Claro
+          <div class="tooltip-arrow" data-popper-arrow></div>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+    <div id="year-data-warning" class="hidden rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-950 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200" role="alert"></div>
+
+    <!-- ================================================================
+         VISTA 1: TABLERO EJECUTIVO
+         ================================================================ -->
+    <section id="view-tablero" class="view-panel active-view space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Tablero Ejecutivo
+        </h2>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="btn-export-filtered-dash"
+            class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-slate-900 bg-amber-400 hover:bg-amber-300 rounded-xl shadow-sm transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Exportar Plano Excel (.xlsx)
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Tarjetas KPI Bento -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bento-card kpi-accent-navy p-5 flex flex-col justify-between gap-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Registros del Plano
+          </h3>
+          <div id="kpi-total" class="font-mono-num text-3xl font-extrabold text-[#0F2C59] dark:text-white">8,779</div>
+          <span id="kpi-unique-badge" class="w-fit bg-slate-100 text-slate-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-slate-800 dark:text-slate-200">
+            7,054 CUPS únicos
+          </span>
+        </div>
+
+        <div class="bento-card kpi-accent-gold p-5 flex flex-col justify-between gap-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Tarifa Fija UVB
+          </h3>
+          <div id="kpi-fija" class="font-mono-num text-3xl font-extrabold text-[#0F2C59] dark:text-amber-300">2,947</div>
+          <span id="kpi-fija-pct" class="w-fit bg-amber-100 text-amber-900 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-amber-900/40 dark:text-amber-300">
+            33.6% Circular 047
+          </span>
+        </div>
+
+        <div class="bento-card kpi-accent-crimson p-5 flex flex-col justify-between gap-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Grupos Quirúrgicos
+          </h3>
+          <div id="kpi-qx" class="font-mono-num text-3xl font-extrabold text-[#9E2A2B] dark:text-rose-400">5,832</div>
+          <span id="kpi-qx-pct" class="w-fit bg-rose-100 text-rose-900 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-rose-900/40 dark:text-rose-300">
+            66.4% Grupos 02–23
+          </span>
+        </div>
+
+        <div class="bento-card kpi-accent-teal p-5 flex flex-col justify-between gap-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Relación Directa 1:1
+          </h3>
+          <div id="kpi-uno" class="font-mono-num text-3xl font-extrabold text-[#2B6777] dark:text-teal-300">5,886</div>
+          <span id="kpi-uno-pct" class="w-fit bg-emerald-100 text-emerald-900 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-emerald-900/40 dark:text-emerald-300">
+            67.0% · 1:N: 2,893
+          </span>
+        </div>
+
+        <div class="bento-card kpi-accent-gold p-5 flex flex-col justify-between gap-3 bg-gradient-to-br from-amber-50/90 to-white/90 dark:from-amber-950/30 dark:to-slate-900/90">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+            Filtro Activo
+          </h3>
+          <div id="kpi-filtro-count" class="font-mono-num text-3xl font-extrabold text-[#0F2C59] dark:text-white">8,779</div>
+          <span id="kpi-filtro-avg" class="font-mono-num w-fit bg-[#0F2C59] text-white text-xs font-bold px-2.5 py-0.5 rounded-full dark:bg-amber-400 dark:text-slate-950">
+            Prom: $0.00
+          </span>
+        </div>
+      </div>
+
+      <!-- Panel de Filtros Dinámicos + Consulta Instantánea CUPS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Filtros Dinámicos -->
+        <div class="bento-card p-5 lg:col-span-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">
+              Filtros Dinámicos
+            </h3>
+            <button type="button" id="btn-clear-dash-filters" class="text-xs font-bold text-[#9E2A2B] hover:underline dark:text-rose-400">
+              Restablecer
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="dash-filter-tipo" class="block mb-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">Tipo Liquidación</label>
+              <select id="dash-filter-tipo" class="bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl focus:ring-amber-500 focus:border-amber-500 block w-full p-2.5">
+                <option value="TODOS">TODOS</option>
+                <option value="TARIFA_FIJA_UVB">TARIFA FIJA (UVB)</option>
+                <option value="GRUPO_QUIRURGICO">GRUPO QUIRÚRGICO</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="dash-filter-cob" class="block mb-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">Cobertura</label>
+              <select id="dash-filter-cob" class="bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl focus:ring-amber-500 focus:border-amber-500 block w-full p-2.5">
+                <option value="TODOS">TODOS</option>
+                <option value="POS">POS</option>
+                <option value="NO POS">NO POS</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="dash-filter-rips" class="block mb-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">Archivo RIPS</label>
+              <select id="dash-filter-rips" class="bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl focus:ring-amber-500 focus:border-amber-500 block w-full p-2.5">
+                <option value="TODOS">TODOS</option>
+                <option value="AP">AP — Procedimientos</option>
+                <option value="AC">AC — Consultas</option>
+                <option value="AT">AT — Otros / Estancias</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="dash-filter-rel" class="block mb-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">Cardinalidad CUPS</label>
+              <select id="dash-filter-rel" class="bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl focus:ring-amber-500 focus:border-amber-500 block w-full p-2.5">
+                <option value="TODOS">TODOS</option>
+                <option value="1:1">1:1 (Directa)</option>
+                <option value="1:N">1:N (Múltiple SOAT)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-600 dark:text-slate-400">Rango Exacto Activo</span>
+            <span id="dash-filter-range" class="font-mono-num text-xs font-extrabold text-[#0F2C59] dark:text-amber-300">$0.00 — $0.00</span>
+          </div>
+        </div>
+
+        <!-- Consulta Instantánea por CUPS -->
+        <div class="bento-card p-5 lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">
+              Consulta Instantánea por CUPS
+            </h3>
+            <span id="quick-cups-matches" class="bg-blue-100 text-blue-900 text-xs font-bold px-2.5 py-0.5 rounded-full dark:bg-blue-900/40 dark:text-blue-200">
+              1 registro
+            </span>
+          </div>
+
+          <div class="flex gap-2">
+            <div class="relative flex-1">
+              <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+              </div>
+              <input
+                type="text"
+                id="quick-cups-input"
+                value="890201"
+                placeholder="Código CUPS (ej. 890201, 010101, 902210)"
+                class="font-mono-num bg-white border border-slate-300 text-slate-900 text-sm font-bold rounded-xl focus:ring-amber-500 focus:border-amber-500 block w-full ps-10 p-2.5"
+              />
+            </div>
+            <button
+              type="button"
+              id="btn-quick-add-cart"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold text-white bg-[#0F2C59] hover:bg-[#1C4480] rounded-xl transition shrink-0 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              Liquidar
+            </button>
+          </div>
+
+          <div id="quick-cups-card" class="rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700/70 p-4 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1 flex-1 min-w-[200px]">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span id="qc-cups" class="font-mono-num text-sm font-extrabold text-[#0F2C59] dark:text-amber-300">890201</span>
+                  <span id="qc-tipo" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-300">TARIFA FIJA</span>
+                  <span id="qc-meta" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200">AC · POS · 1:1</span>
+                </div>
+                <div id="qc-desc-cups" class="text-sm font-bold text-slate-900 dark:text-white leading-snug"></div>
+                <div class="text-xs text-slate-600 dark:text-slate-300">
+                  <span class="font-bold">SOAT</span> <span id="qc-soat" class="font-mono-num font-bold text-[#0F2C59] dark:text-blue-300"></span> — <span id="qc-desc-soat"></span>
+                </div>
+              </div>
+              <div class="text-right shrink-0 bg-[#0F2C59] text-white dark:bg-amber-400 dark:text-slate-950 rounded-xl px-4 py-2.5 shadow-sm">
+                <div id="qc-uvb" class="font-mono-num text-xs font-bold opacity-85">4.51 UVB</div>
+                <div id="qc-cop" class="font-mono-num text-xl font-extrabold">$54,616.10</div>
+              </div>
+            </div>
+            <div id="qc-extra-links" class="hidden pt-2 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráficas ApexCharts Interactivas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="bento-card p-5 lg:col-span-7">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">
+            Procedimientos por Grupo Quirúrgico
+          </h3>
+          <div id="chart-qx-counts" class="w-full min-h-[300px]"></div>
+        </div>
+
+        <div class="bento-card p-5 lg:col-span-5">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">
+            Cardinalidad 1:1 vs 1:N
+          </h3>
+          <div id="chart-cardinality" class="w-full min-h-[300px]"></div>
+        </div>
+
+        <div class="bento-card p-5 lg:col-span-12">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">
+            Composición Exacta por Componente Quirúrgico (COP)
+          </h3>
+          <div id="chart-qx-stack" class="w-full min-h-[330px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VISTA 2: PLANO HOMOLOGADOR (8,779 REGISTROS EN VIVO)
+         ================================================================ -->
+    <section id="view-homologador" class="view-panel space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Plano Homologador CUPS a SOAT
+        </h2>
+        <div class="flex items-center gap-2">
+          <span id="hom-result-badge" class="font-mono-num bg-blue-100 text-blue-900 text-xs font-bold px-3 py-1.5 rounded-xl dark:bg-blue-900/40 dark:text-blue-200">
+            8,779 registros
+          </span>
+          <button
+            type="button"
+            id="btn-export-hom-csv"
+            class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-slate-900 bg-amber-400 hover:bg-amber-300 rounded-xl shadow-sm transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Exportar Plano Excel (.xlsx)
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Búsqueda y Filtros Flowbite -->
+      <div class="bento-card p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="relative md:col-span-4">
+          <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none text-slate-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <input
+            type="search"
+            id="hom-search"
+            placeholder="Buscar CUPS, SOAT o descripción..."
+            class="bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl focus:ring-amber-500 focus:border-amber-500 block w-full ps-9 p-2.5"
+          />
+        </div>
+
+        <select id="hom-filter-tipo" class="md:col-span-2 bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl p-2.5">
+          <option value="TODOS">Tipo: Todos</option>
+          <option value="TARIFA_FIJA_UVB">Tarifa Fija UVB</option>
+          <option value="GRUPO_QUIRURGICO">Grupo Quirúrgico</option>
+        </select>
+
+        <select id="hom-filter-grupo" class="md:col-span-2 bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl p-2.5">
+          <option value="TODOS">Grupo Qx: Todos</option>
+        </select>
+
+        <select id="hom-filter-rips" class="md:col-span-1 bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl p-2.5">
+          <option value="TODOS">RIPS</option>
+          <option value="AP">AP</option>
+          <option value="AC">AC</option>
+          <option value="AT">AT</option>
+        </select>
+
+        <select id="hom-filter-cob" class="md:col-span-1 bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl p-2.5">
+          <option value="TODOS">Cob.</option>
+          <option value="POS">POS</option>
+          <option value="NO POS">NO POS</option>
+        </select>
+
+        <select id="hom-filter-rel" class="md:col-span-2 bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl p-2.5">
+          <option value="TODOS">Relación: Todas</option>
+          <option value="1:1">1:1 Directa</option>
+          <option value="1:N">1:N Múltiple</option>
+        </select>
+      </div>
+
+      <!-- Tabla completa con scroll natural de la página -->
+      <div id="homologador-table-card" class="bento-card homologador-table-card overflow-hidden">
+        <div class="data-table-wrap">
+          <table class="w-full min-w-[1180px] text-xs text-left text-slate-700 dark:text-slate-300">
+            <thead class="text-[11px] uppercase bg-[#0F2C59] text-white">
+              <tr>
+                <th scope="col" class="px-4 py-3.5 sortable-th" data-sort="cups">CUPS ↕</th>
+                <th scope="col" class="px-4 py-3.5 sortable-th" data-sort="descCups">Descripción CUPS ↕</th>
+                <th scope="col" class="px-3 py-3.5 sortable-th" data-sort="soat">SOAT ↕</th>
+                <th scope="col" class="px-4 py-3.5">Descripción SOAT</th>
+                <th scope="col" class="px-3 py-3.5 text-center">Tipo</th>
+                <th scope="col" class="px-3 py-3.5 text-center sortable-th" data-sort="grupo">Qx ↕</th>
+                <th scope="col" class="px-3 py-3.5 text-right sortable-th" data-sort="uvb">UVB ↕</th>
+                <th scope="col" class="px-4 py-3.5 text-right sortable-th" data-sort="cop">Exacto (COP) ↕</th>
+                <th scope="col" class="px-3 py-3.5 text-center">RIPS</th>
+                <th scope="col" class="px-3 py-3.5 text-center">Rel.</th>
+                <th scope="col" class="px-3 py-3.5 text-center">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="hom-tbody" class="divide-y divide-slate-200/70"></tbody>
+          </table>
+        </div>
+
+        <!-- Paginación: evita cargar todos los registros en el DOM al mismo tiempo -->
+        <div class="px-4 py-3 bg-slate-50/80 dark:bg-slate-900/80 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
+            <span id="hom-page-info">Mostrando 1–50 de 8,779</span>
+            <select id="hom-page-size" class="bg-white border border-slate-300 text-slate-900 text-xs font-bold rounded-lg px-2 py-1">
+              <option value="25">25 / pág</option>
+              <option value="50" selected>50 / pág</option>
+              <option value="100">100 / pág</option>
+            </select>
+          </div>
+          <nav aria-label="Paginación">
+            <ul class="inline-flex -space-x-px text-xs h-8 font-bold">
+              <li>
+                <button type="button" id="hom-prev-btn" class="flex items-center justify-center px-3 h-8 ms-0 leading-tight text-slate-700 bg-white border border-e-0 border-slate-300 rounded-s-lg hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700">
+                  Anterior
+                </button>
+              </li>
+              <li>
+                <span id="hom-page-num" class="flex items-center justify-center px-3.5 h-8 leading-tight text-white bg-[#0F2C59] border border-slate-300 dark:bg-amber-400 dark:text-slate-950 dark:border-slate-700">
+                  1 / 176
+                </span>
+              </li>
+              <li>
+                <button type="button" id="hom-next-btn" class="flex items-center justify-center px-3 h-8 leading-tight text-slate-700 bg-white border border-slate-300 rounded-e-lg hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700">
+                  Siguiente
+                </button>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VISTA 3: SIMULADOR DE GRUPOS QUIRÚRGICOS QX
+         ================================================================ -->
+    <section id="view-quirurgico" class="view-panel space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Simulador de Grupos Quirúrgicos
+        </h2>
+        <button
+          type="button"
+          id="btn-add-qx-drawer"
+          class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-[#9E2A2B] hover:bg-red-800 rounded-xl shadow-sm transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Agregar Grupo al Liquidador
+        </button>
+      </div>
+
+      <!-- Selector Táctil de los 16 Grupos Quirúrgicos -->
+      <div class="bento-card p-5 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+            Selector de Grupo Quirúrgico
+          </h3>
+          <div class="flex items-center gap-2">
+            <span class="bg-blue-100 text-blue-900 text-[11px] font-bold px-2.5 py-0.5 rounded-full dark:bg-blue-900/40 dark:text-blue-200">02–13 Estándar</span>
+            <span class="bg-rose-100 text-rose-900 text-[11px] font-bold px-2.5 py-0.5 rounded-full dark:bg-rose-900/40 dark:text-rose-200">20–23 Especial</span>
+          </div>
+        </div>
+
+        <div id="qx-pill-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+
+        <!-- Desglose Exacto del Grupo Seleccionado -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2">
+          <div class="lg:col-span-4 rounded-2xl bg-gradient-to-br from-[#0F2C59] to-[#1C4480] text-white p-5 flex flex-col justify-between gap-4 shadow-md">
+            <div class="flex items-center justify-between">
+              <h3 id="sim-qx-title" class="text-xl font-extrabold">Grupo 08</h3>
+              <span id="sim-qx-badge" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full">ESTÁNDAR</span>
+            </div>
+            <div>
+              <div id="sim-qx-uvb" class="font-mono-num text-sm font-bold text-amber-300">180.12 UVB</div>
+              <div id="sim-qx-cop" class="font-mono-num text-3xl font-extrabold tracking-tight">$2,181,253.20</div>
+            </div>
+            <div class="flex items-center justify-between text-xs border-t border-white/15 pt-3">
+              <span id="sim-qx-cups-count" class="font-bold">530 CUPS vinculados</span>
+              <span id="sim-qx-mat-rule" class="font-semibold text-amber-200">Tarifa Fija</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 space-y-4">
+            <!-- 5 Componentes Exactos -->
+            <div id="sim-components-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+
+            <!-- Barra Proporcional Visual -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
+                <span>Distribución Proporcional Exacta</span>
+                <span id="sim-bar-legend" class="font-mono-num">100%</span>
+              </div>
+              <div id="sim-proportion-bar" class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matriz Completa 16 Grupos -->
+      <div class="bento-card overflow-hidden">
+        <div class="p-4 border-b border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">
+            Matriz Completa de Grupos Quirúrgicos
+          </h3>
+          <button type="button" id="btn-export-qx-csv" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-slate-900 bg-amber-400 hover:bg-amber-300 rounded-xl shadow-sm transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Exportar Matriz Excel (.xlsx)
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left text-slate-700 dark:text-slate-300">
+            <thead class="text-[11px] uppercase bg-[#0F2C59] text-white">
+              <tr>
+                <th class="px-3 py-3 text-center">Grupo</th>
+                <th class="px-3 py-3 text-center">Tipo</th>
+                <th class="px-3 py-3 text-right">Cirujano</th>
+                <th class="px-3 py-3 text-right">Anestesiólogo</th>
+                <th class="px-3 py-3 text-right">Ayudantía</th>
+                <th class="px-3 py-3 text-right">Derechos Sala</th>
+                <th class="px-3 py-3 text-right">Materiales</th>
+                <th class="px-3 py-3 text-right">Total UVB</th>
+                <th class="px-4 py-3 text-right">Total Exacto (COP)</th>
+              </tr>
+            </thead>
+            <tbody id="qx-matrix-tbody" class="divide-y divide-slate-200/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Servicios Quirúrgicos Complementarios -->
+      <div class="bento-card overflow-hidden">
+        <div class="p-4 border-b border-slate-200/70 dark:border-slate-700/70">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">
+            Servicios Quirúrgicos Complementarios
+          </h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left text-slate-700 dark:text-slate-300">
+            <thead class="text-[11px] uppercase bg-[#2B6777] text-white">
+              <tr>
+                <th class="px-4 py-3">Código SOAT</th>
+                <th class="px-4 py-3">Categoría</th>
+                <th class="px-4 py-3">Descripción Oficial</th>
+                <th class="px-4 py-3 text-right">Tarifa UVB</th>
+                <th class="px-4 py-3 text-right">Valor Exacto (COP)</th>
+              </tr>
+            </thead>
+            <tbody id="qx-comp-tbody" class="divide-y divide-slate-200/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VISTA 4: TARIFARIO OFICIAL CIRCULAR 047 + EXCEPCIONES
+         ================================================================ -->
+    <section id="view-tarifario" class="view-panel space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Tarifario Oficial Circular 047
+        </h2>
+        <div class="flex items-center gap-2">
+          <span id="tar-count-badge" class="font-mono-num bg-teal-100 text-teal-900 text-xs font-bold px-3 py-1.5 rounded-xl dark:bg-teal-900/40 dark:text-teal-200">
+            1,510 códigos
+          </span>
+          <button
+            type="button"
+            id="btn-export-tar-xlsx"
+            class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-slate-900 bg-amber-400 hover:bg-amber-300 rounded-xl shadow-sm transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Exportar Tarifario Excel (.xlsx)
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-card p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="relative md:col-span-7">
+          <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none text-slate-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <input
+            type="search"
+            id="tar-search"
+            placeholder="Buscar código SOAT o procedimiento Circular 047..."
+            class="bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl focus:ring-amber-500 focus:border-amber-500 block w-full ps-9 p-2.5"
+          />
+        </div>
+        <select id="tar-filter-sec" class="md:col-span-5 bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl p-2.5">
+          <option value="TODAS">Todas las Secciones</option>
+        </select>
+      </div>
+
+      <div class="bento-card overflow-hidden">
+        <div class="data-table-wrap">
+          <table class="w-full text-xs text-left text-slate-700 dark:text-slate-300">
+            <thead class="text-[11px] uppercase bg-[#0F2C59] text-white">
+              <tr>
+                <th class="px-4 py-3.5">Código SOAT</th>
+                <th class="px-4 py-3.5">Sección / Categoría</th>
+                <th class="px-4 py-3.5">Descripción Oficial</th>
+                <th class="px-4 py-3.5 text-right">Tarifa UVB</th>
+                <th class="px-4 py-3.5 text-right">Valor Exacto (COP)</th>
+                <th class="px-3 py-3.5 text-center">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="tar-tbody" class="divide-y divide-slate-200/70"></tbody>
+          </table>
+        </div>
+        <div class="px-4 py-3 bg-slate-50/80 dark:bg-slate-900/80 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between">
+          <span id="tar-page-info" class="text-xs font-semibold text-slate-600 dark:text-slate-400">Mostrando 1–50</span>
+          <div class="inline-flex -space-x-px text-xs font-bold">
+            <button type="button" id="tar-prev-btn" class="px-3 h-8 text-slate-700 bg-white border border-e-0 border-slate-300 rounded-s-lg hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300">Anterior</button>
+            <span id="tar-page-num" class="flex items-center px-3 h-8 text-white bg-[#0F2C59] border border-slate-300 dark:bg-amber-400 dark:text-slate-950 dark:border-slate-700">1 / 31</span>
+            <button type="button" id="tar-next-btn" class="px-3 h-8 text-slate-700 bg-white border border-slate-300 rounded-e-lg hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300">Siguiente</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Excepciones de Auditoría -->
+      <div class="bento-card overflow-hidden border-l-4 border-l-[#9E2A2B]">
+        <div class="p-4 border-b border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-[#9E2A2B] dark:text-rose-400">
+            Excepciones de Auditoría Excluidas del Plano
+          </h3>
+          <span class="bg-rose-100 text-rose-900 text-xs font-bold px-2.5 py-0.5 rounded-full dark:bg-rose-900/40 dark:text-rose-300">4 casos</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left text-slate-700 dark:text-slate-300">
+            <thead class="text-[11px] uppercase bg-[#9E2A2B] text-white">
+              <tr>
+                <th class="px-4 py-3">Hallazgo</th>
+                <th class="px-4 py-3">CUPS</th>
+                <th class="px-4 py-3">Descripción CUPS</th>
+                <th class="px-4 py-3">SOAT</th>
+                <th class="px-4 py-3">Acción Recomendada</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody" class="divide-y divide-slate-200/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VISTA 5: MANUAL SOAT COMPLETO (DECRETO 2423 DE 1996 — SIN HOMOLOGACIÓN)
+         ================================================================ -->
+    <section id="view-manual-soat" class="view-panel space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Manual SOAT
+          </h2>
+          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full border border-amber-300 dark:bg-amber-900/40 dark:text-amber-300 dark:border-amber-700">
+            DECRETO 2423 DE 1996
+          </span>
+          <span class="bg-slate-200 text-slate-800 text-xs font-bold px-3 py-1 rounded-full dark:bg-slate-800 dark:text-slate-200">
+            SIN HOMOLOGACIÓN CUPS
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="msoat-result-badge" class="font-mono-num bg-blue-100 text-blue-900 text-xs font-bold px-3 py-1.5 rounded-xl dark:bg-blue-900/40 dark:text-blue-200">
+            3,281 códigos SOAT
+          </span>
+          <button
+            type="button"
+            id="btn-export-msoat-csv"
+            class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-slate-900 bg-amber-400 hover:bg-amber-300 rounded-xl shadow-sm transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Exportar Manual Excel (.xlsx)
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Tarjetas KPI del Manual SOAT Puro -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bento-card kpi-accent-navy p-4 flex flex-col justify-between gap-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Total Códigos Manual SOAT
+          </h3>
+          <div id="msoat-kpi-total" class="font-mono-num text-2xl font-extrabold text-[#0F2C59] dark:text-white">3,281</div>
+          <span class="w-fit bg-slate-100 text-slate-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-full dark:bg-slate-800 dark:text-slate-200">
+            Capítulos III, IV y V · Art. 3 al 64
+          </span>
+        </div>
+
+        <div class="bento-card kpi-accent-crimson p-4 flex flex-col justify-between gap-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Cap. III · Médico-Quirúrgicos
+          </h3>
+          <div id="msoat-kpi-qx" class="font-mono-num text-2xl font-extrabold text-[#9E2A2B] dark:text-rose-400">1,771</div>
+          <span class="w-fit bg-rose-100 text-rose-900 text-[11px] font-semibold px-2.5 py-0.5 rounded-full dark:bg-rose-900/40 dark:text-rose-300">
+            Art. 03–20 · Grupos Qx 02–23
+          </span>
+        </div>
+
+        <div class="bento-card kpi-accent-gold p-4 flex flex-col justify-between gap-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Cap. IV y V · Tarifas Directas
+          </h3>
+          <div id="msoat-kpi-fija" class="font-mono-num text-2xl font-extrabold text-[#0F2C59] dark:text-amber-300">1,510</div>
+          <span class="w-fit bg-amber-100 text-amber-900 text-[11px] font-semibold px-2.5 py-0.5 rounded-full dark:bg-amber-900/40 dark:text-amber-300">
+            Art. 21–64 · SMLDV y UVB
+          </span>
+        </div>
+
+        <button
+          type="button"
+          id="btn-msoat-kpi-anexados"
+          class="bento-card kpi-accent-teal p-4 flex flex-col justify-between gap-2 text-left cursor-pointer hover:ring-2 hover:ring-emerald-400/60"
+          title="Haz clic para filtrar los códigos faltantes anexados desde el Decreto 2423 de 1996"
+        >
+          <div class="flex items-center justify-between w-full">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#2B6777] dark:text-teal-300">
+              Anexados Decreto 2423
+            </h3>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-300">
+              Filtrar
+            </span>
+          </div>
+          <div id="msoat-kpi-anexados" class="font-mono-num text-2xl font-extrabold text-[#2B6777] dark:text-teal-300">113</div>
+          <span class="w-fit bg-emerald-100 text-emerald-900 text-[11px] font-semibold px-2.5 py-0.5 rounded-full dark:bg-emerald-900/40 dark:text-emerald-300">
+            Códigos faltantes incorporados
+          </span>
+        </button>
+      </div>
+
+      <!-- Barra de Búsqueda y Filtros del Decreto 2423 -->
+      <div class="bento-card p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="relative md:col-span-4">
+          <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none text-slate-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <input
+            type="search"
+            id="msoat-search"
+            placeholder="Buscar código SOAT (ej. 1101, 1112, 39145) o descripción..."
+            class="bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl focus:ring-amber-500 focus:border-amber-500 block w-full ps-9 p-2.5"
+          />
+        </div>
+
+        <select id="msoat-filter-cap" class="md:col-span-2 bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl p-2.5">
+          <option value="TODOS">Capítulo: Todos</option>
+          <option value="III">Cap. III · Quirúrgicos (Art. 3–20)</option>
+          <option value="IV">Cap. IV · Diagnóstico/Apoyo (Art. 21–39)</option>
+          <option value="V">Cap. V · Estancias/Salas/Conjuntos (Art. 40–64)</option>
+        </select>
+
+        <select id="msoat-filter-art" class="md:col-span-3 bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl p-2.5">
+          <option value="TODOS">Artículo / Especialidad: Todos</option>
+        </select>
+
+        <select id="msoat-filter-grupo" class="md:col-span-1 bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl p-2.5">
+          <option value="TODOS">Grupo</option>
+          <option value="SOLO_QX">Qx</option>
+          <option value="SOLO_UVB">UVB</option>
+        </select>
+
+        <select id="msoat-filter-origen" class="md:col-span-2 bg-white border border-slate-300 text-slate-900 text-xs font-semibold rounded-xl p-2.5">
+          <option value="TODOS">Origen: Todos (3,281)</option>
+          <option value="ANEXADO">Anexados D.2423 (113)</option>
+          <option value="CARGADO">Base Cargada (3,168)</option>
+        </select>
+      </div>
+
+      <!-- Tabla Pura Manual SOAT (Sin CUPS) -->
+      <div id="msoat-table-card" class="bento-card homologador-table-card overflow-hidden">
+        <div class="data-table-wrap">
+          <table class="w-full min-w-[1120px] text-xs text-left text-slate-700 dark:text-slate-300">
+            <thead class="text-[11px] uppercase bg-[#0F2C59] text-white">
+              <tr>
+                <th scope="col" class="px-4 py-3.5 msoat-sortable-th sortable-th" data-msort="cod">Código SOAT ↕</th>
+                <th scope="col" class="px-3 py-3.5 msoat-sortable-th sortable-th" data-msort="art">Artículo Decreto ↕</th>
+                <th scope="col" class="px-4 py-3.5">Sección / Subsección</th>
+                <th scope="col" class="px-4 py-3.5 msoat-sortable-th sortable-th" data-msort="desc">Descripción Oficial SOAT ↕</th>
+                <th scope="col" class="px-3 py-3.5 text-center msoat-sortable-th sortable-th" data-msort="clasif">Grupo Qx / SMLDV ↕</th>
+                <th scope="col" class="px-3 py-3.5 text-right msoat-sortable-th sortable-th" data-msort="uvb">Tarifa UVB ↕</th>
+                <th scope="col" class="px-4 py-3.5 text-right msoat-sortable-th sortable-th" data-msort="cop">Exacto (COP) ↕</th>
+                <th scope="col" class="px-3 py-3.5 text-center">Origen</th>
+                <th scope="col" class="px-3 py-3.5 text-center">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="msoat-tbody" class="divide-y divide-slate-200/70"></tbody>
+          </table>
+        </div>
+
+        <div class="px-4 py-3 bg-slate-50/80 dark:bg-slate-900/80 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
+            <span id="msoat-page-info">Mostrando 1–50 de 3,281</span>
+            <select id="msoat-page-size" class="bg-white border border-slate-300 text-slate-900 text-xs font-bold rounded-lg px-2 py-1">
+              <option value="25">25 / pág</option>
+              <option value="50" selected>50 / pág</option>
+              <option value="100">100 / pág</option>
+            </select>
+          </div>
+          <nav aria-label="Paginación Manual SOAT">
+            <ul class="inline-flex -space-x-px text-xs h-8 font-bold">
+              <li>
+                <button type="button" id="msoat-prev-btn" class="flex items-center justify-center px-3 h-8 ms-0 leading-tight text-slate-700 bg-white border border-e-0 border-slate-300 rounded-s-lg hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700">
+                  Anterior
+                </button>
+              </li>
+              <li>
+                <span id="msoat-page-num" class="flex items-center justify-center px-3.5 h-8 leading-tight text-white bg-[#0F2C59] border border-slate-300 dark:bg-amber-400 dark:text-slate-950 dark:border-slate-700">
+                  1 / 66
+                </span>
+              </li>
+              <li>
+                <button type="button" id="msoat-next-btn" class="flex items-center justify-center px-3 h-8 leading-tight text-slate-700 bg-white border border-slate-300 rounded-e-lg hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700">
+                  Siguiente
+                </button>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VISTA 6: MANUAL DE USUARIO (PESTAÑA DEDICADA — SOLO TÍTULOS)
+         ================================================================ -->
+    <section id="view-manual" class="view-panel space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Manual de Usuario
+        </h2>
+        <span class="bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full border border-amber-300 dark:bg-amber-900/40 dark:text-amber-300 dark:border-amber-700">
+          VIGENCIA <span id="data-validity-year">2026</span> · CIRCULAR 047
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Columna Principal: Flowbite Accordion -->
+        <div class="lg:col-span-8 bento-card p-5 space-y-4">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
+            Guía Operativa del Sistema
+          </h3>
+
+          <div id="manual-accordion" data-accordion="collapse" data-active-classes="bg-amber-50 dark:bg-slate-800 text-[#0F2C59] dark:text-amber-300" data-inactive-classes="text-slate-700 dark:text-slate-300">
+
+            <h4 id="acc-head-1">
+              <button type="button" class="flex items-center justify-between w-full p-4 font-bold text-sm text-left border border-b-0 border-slate-200 rounded-t-xl hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800 gap-3" data-accordion-target="#acc-body-1" aria-expanded="true" aria-controls="acc-body-1">
+                <span>1. Motor de Cálculo Exacto sin Redondeos</span>
+                <svg data-accordion-icon class="w-3 h-3 rotate-180 shrink-0" fill="none" viewBox="0 0 10 6"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/></svg>
+              </button>
+            </h4>
+            <div id="acc-body-1" class="hidden" aria-labelledby="acc-head-1">
+              <div class="p-4 border border-b-0 border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-300 space-y-2">
+                <ul class="list-disc ps-5 space-y-1.5">
+                  <li>Modifica el campo <strong class="font-mono-num">UVB $</strong> en la barra superior (valor vigente: <strong class="font-mono-num">$12.110</strong>) para recalcular en tiempo real los 8,779 registros del plano, los 16 grupos quirúrgicos, el tarifario oficial y todas las gráficas.</li>
+                  <li>El motor emplea aritmética decimal exacta (sin aproximación a la centena): cada valor corresponde a <code class="font-mono-num font-bold">Tarifa_UVB × Valor_UVB</code> al centavo exacto.</li>
+                  <li>Usa el botón circular de restauración junto al campo UVB para volver instantáneamente a <strong class="font-mono-num">$12.110</strong>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4 id="acc-head-2">
+              <button type="button" class="flex items-center justify-between w-full p-4 font-bold text-sm text-left border border-b-0 border-slate-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800 gap-3" data-accordion-target="#acc-body-2" aria-expanded="false" aria-controls="acc-body-2">
+                <span>2. Navegación Inferior y Buscador Spotlight</span>
+                <svg data-accordion-icon class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 10 6"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/></svg>
+              </button>
+            </h4>
+            <div id="acc-body-2" class="hidden" aria-labelledby="acc-head-2">
+              <div class="p-4 border border-b-0 border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-300 space-y-2">
+                <ul class="list-disc ps-5 space-y-1.5">
+                  <li>La barra flotante inferior alterna sin recargar la página entre <strong>Tablero</strong>, <strong>Plano</strong> (Homologador), <strong>Manual SOAT</strong> (Decreto 2423 de 1996 sin homologación), <strong>Quirúrgico</strong>, <strong>Tarifario</strong> y <strong>Guía</strong>.</li>
+                  <li>Pulsa el botón circular tricolor junto a la barra inferior o presiona <kbd class="px-1.5 py-0.5 text-xs font-bold bg-slate-100 border border-slate-300 rounded dark:bg-slate-700 dark:border-slate-600">Ctrl</kbd> + <kbd class="px-1.5 py-0.5 text-xs font-bold bg-slate-100 border border-slate-300 rounded dark:bg-slate-700 dark:border-slate-600">K</kbd> para buscar cualquier CUPS o SOAT al instante desde cualquier vista.</li>
+                  <li>Haz clic en el código CUPS de cualquier tabla para abrir su ficha completa con desglose de componentes.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4 id="acc-head-3">
+              <button type="button" class="flex items-center justify-between w-full p-4 font-bold text-sm text-left border border-b-0 border-slate-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800 gap-3" data-accordion-target="#acc-body-3" aria-expanded="false" aria-controls="acc-body-3">
+                <span>3. Manejo de Cardinalidad 1:1 y 1:N</span>
+                <svg data-accordion-icon class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 10 6"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/></svg>
+              </button>
+            </h4>
+            <div id="acc-body-3" class="hidden" aria-labelledby="acc-head-3">
+              <div class="p-4 border border-b-0 border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-300 space-y-2">
+                <ul class="list-disc ps-5 space-y-1.5">
+                  <li><strong>1:1 (5,886 registros):</strong> equivalencia única directa entre CUPS y código SOAT, apta para parametrización inmediata.</li>
+                  <li><strong>1:N (2,893 registros sobre 1,168 CUPS):</strong> un mismo CUPS dispone de varias alternativas SOAT; filtra por <strong>1:N</strong> en la pestaña <strong>Homologador</strong> para elegir el código principal si tu software exige llave única.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4 id="acc-head-4">
+              <button type="button" class="flex items-center justify-between w-full p-4 font-bold text-sm text-left border border-b-0 border-slate-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800 gap-3" data-accordion-target="#acc-body-4" aria-expanded="false" aria-controls="acc-body-4">
+                <span>4. Liquidación de Grupos Quirúrgicos (02–13 y 20–23)</span>
+                <svg data-accordion-icon class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 10 6"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/></svg>
+              </button>
+            </h4>
+            <div id="acc-body-4" class="hidden" aria-labelledby="acc-head-4">
+              <div class="p-4 border border-b-0 border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-300 space-y-2">
+                <ul class="list-disc ps-5 space-y-1.5">
+                  <li><strong>Grupos 02 al 05:</strong> liquidan Cirujano, Anestesiólogo, Derechos de Sala y Materiales con tarifa fija (la Ayudantía aplica desde el Grupo 06).</li>
+                  <li><strong>Grupos 06 al 13:</strong> liquidan los 5 componentes completos con tarifa fija oficial Circular 047.</li>
+                  <li><strong>Grupos Especiales 20 al 23:</strong> el total refleja los 4 componentes fijos (Cirujano, Anestesiólogo, Ayudantía y Sala); los <strong>Materiales</strong> se facturan al consumo real.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4 id="acc-head-5">
+              <button type="button" class="flex items-center justify-between w-full p-4 font-bold text-sm text-left border border-b-0 border-slate-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800 gap-3" data-accordion-target="#acc-body-5" aria-expanded="false" aria-controls="acc-body-5">
+                <span>5. Liquidador Rápido y Exportación de Planos Excel (.xlsx)</span>
+                <svg data-accordion-icon class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 10 6"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/></svg>
+              </button>
+            </h4>
+            <div id="acc-body-5" class="hidden" aria-labelledby="acc-head-5">
+              <div class="p-4 border border-b-0 border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-300 space-y-2">
+                <ul class="list-disc ps-5 space-y-1.5">
+                  <li>Presiona el botón <strong>+</strong> en cualquier fila del Homologador, Manual SOAT o Tarifario para acumular procedimientos en el panel lateral <strong>Liquidador</strong>.</li>
+                  <li>Ajusta cantidades, verifica la sumatoria exacta sin redondeos y descarga el resumen en un libro <strong>Excel (.xlsx)</strong> con diseño institucional y fórmulas activas.</li>
+                  <li>Los botones <strong>Exportar Plano Excel (.xlsx)</strong> descargan los registros filtrados activos con encabezado institucional, paneles inmovilizados, autofiltros, formato contable y hoja ejecutiva de resumen.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4 id="acc-head-6">
+              <button type="button" class="flex items-center justify-between w-full p-4 font-bold text-sm text-left border border-slate-200 rounded-b-xl hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800 gap-3" data-accordion-target="#acc-body-6" aria-expanded="false" aria-controls="acc-body-6">
+                <span>6. Control de Calidad y Excepciones Circular 047</span>
+                <svg data-accordion-icon class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 10 6"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/></svg>
+              </button>
+            </h4>
+            <div id="acc-body-6" class="hidden" aria-labelledby="acc-head-6">
+              <div class="p-4 border border-t-0 border-slate-200 rounded-b-xl dark:border-slate-700 text-sm text-slate-700 dark:text-slate-300 space-y-2">
+                <ul class="list-disc ps-5 space-y-1.5">
+                  <li>Se corrigieron <strong>403 diferencias de UVB</strong> frente al homologador previo y se eliminaron <strong>6 duplicados exactos</strong>.</li>
+                  <li>Los 4 registros sin tarifa o con código ausente en la Circular 047 (<code class="font-mono-num">053109</code>, <code class="font-mono-num">906223</code>, <code class="font-mono-num">877831</code> y <code class="font-mono-num">877871</code>) se aislaron en la pestaña <strong>Tarifario</strong> para proteger tus cargas masivas.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Columna Lateral: Flowbite Timeline + Atajos Kbd -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bento-card p-5 space-y-4">
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
+              Flujo de Parametrización
+            </h3>
+            <ol class="relative border-s-2 border-amber-400 ms-2.5 space-y-5 text-xs">
+              <li class="ms-5">
+                <span class="absolute flex items-center justify-center w-5 h-5 bg-[#0F2C59] text-white rounded-full -start-[11px] font-bold text-[10px]">1</span>
+                <h4 class="font-extrabold text-slate-900 dark:text-white text-sm">Validar Valor UVB</h4>
+                <div class="text-slate-600 dark:text-slate-400 mt-0.5">Confirmar $12.110 en la barra superior.</div>
+              </li>
+              <li class="ms-5">
+                <span class="absolute flex items-center justify-center w-5 h-5 bg-[#0F2C59] text-white rounded-full -start-[11px] font-bold text-[10px]">2</span>
+                <h4 class="font-extrabold text-slate-900 dark:text-white text-sm">Filtrar Subconjunto</h4>
+                <div class="text-slate-600 dark:text-slate-400 mt-0.5">Segmentar por Tipo, RIPS, Cobertura o 1:1.</div>
+              </li>
+              <li class="ms-5">
+                <span class="absolute flex items-center justify-center w-5 h-5 bg-[#0F2C59] text-white rounded-full -start-[11px] font-bold text-[10px]">3</span>
+                <h4 class="font-extrabold text-slate-900 dark:text-white text-sm">Exportar Excel (.xlsx) Exacto</h4>
+                <div class="text-slate-600 dark:text-slate-400 mt-0.5">Descargar libro estilizado con ceros iniciales intactos y fórmulas.</div>
+              </li>
+              <li class="ms-5">
+                <span class="absolute flex items-center justify-center w-5 h-5 bg-[#9E2A2B] text-white rounded-full -start-[11px] font-bold text-[10px]">4</span>
+                <h4 class="font-extrabold text-slate-900 dark:text-white text-sm">Enlazar Grupos Qx</h4>
+                <div class="text-slate-600 dark:text-slate-400 mt-0.5">Cargar matriz quirúrgica por componente.</div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="bento-card p-5 space-y-3">
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
+              Atajos de Teclado
+            </h3>
+            <ul class="space-y-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <li class="flex items-center justify-between">
+                <span>Buscador Spotlight</span>
+                <div class="flex items-center gap-1">
+                  <kbd class="px-2 py-1 text-[11px] font-bold text-slate-800 bg-slate-100 border border-slate-300 rounded-md dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600">Ctrl</kbd>
+                  <span>+</span>
+                  <kbd class="px-2 py-1 text-[11px] font-bold text-slate-800 bg-slate-100 border border-slate-300 rounded-md dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600">K</kbd>
+                </div>
+              </li>
+              <li class="flex items-center justify-between">
+                <span>Cambiar Vista (1 a 6)</span>
+                <div class="flex items-center gap-1">
+                  <kbd class="px-2 py-1 text-[11px] font-bold text-slate-800 bg-slate-100 border border-slate-300 rounded-md dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600">Alt</kbd>
+                  <span>+</span>
+                  <kbd class="px-2 py-1 text-[11px] font-bold text-slate-800 bg-slate-100 border border-slate-300 rounded-md dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600">1–6</kbd>
+                </div>
+              </li>
+              <li class="flex items-center justify-between">
+                <span>Cerrar Ventana Activa</span>
+                <kbd class="px-2 py-1 text-[11px] font-bold text-slate-800 bg-slate-100 border border-slate-300 rounded-md dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600">Esc</kbd>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================
+       FLOWBITE BOTTOM NAVIGATION (DOCK FLOTANTE ESPACIAL + ORB BUSCADOR)
+       ================================================================ -->
+  <div class="bottom-dock-wrap" role="navigation" aria-label="Navegación principal">
+    <div class="bottom-dock">
+      <div class="grid h-14 grid-cols-6 gap-1 font-medium">
+
+        <button type="button" data-view="tablero" data-tooltip-target="tt-nav-tablero" class="dock-btn is-active inline-flex flex-col items-center justify-center px-2 group">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span class="text-[11px] font-bold">Tablero</span>
+        </button>
+
+        <button type="button" data-view="homologador" data-tooltip-target="tt-nav-homologador" class="dock-btn inline-flex flex-col items-center justify-center px-2 group">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="text-[11px] font-bold">Plano</span>
+        </button>
+
+        <button type="button" data-view="manual-soat" data-tooltip-target="tt-nav-manual-soat" class="dock-btn inline-flex flex-col items-center justify-center px-1.5 group">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span class="text-[11px] font-bold whitespace-nowrap">Manual SOAT</span>
+        </button>
+
+        <button type="button" data-view="quirurgico" data-tooltip-target="tt-nav-quirurgico" class="dock-btn inline-flex flex-col items-center justify-center px-2 group">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+          <span class="text-[11px] font-bold">Quirúrgico</span>
+        </button>
+
+        <button type="button" data-view="tarifario" data-tooltip-target="tt-nav-tarifario" class="dock-btn inline-flex flex-col items-center justify-center px-2 group">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span class="text-[11px] font-bold">Tarifario</span>
+        </button>
+
+        <button type="button" data-view="manual" data-tooltip-target="tt-nav-manual" class="dock-btn inline-flex flex-col items-center justify-center px-2 group">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="text-[11px] font-bold">Guía</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Botón Circular Flotante Buscador Spotlight -->
+    <button
+      type="button"
+      id="btn-open-spotlight"
+      data-tooltip-target="tt-nav-spotlight"
+      class="spotlight-orb inline-flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-amber-300"
+      aria-label="Buscador Instantáneo CUPS"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Tooltips de Flowbite Bottom Navigation -->
+  <div id="tt-nav-tablero" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip">Tablero Ejecutivo (Alt+1)<div class="tooltip-arrow" data-popper-arrow></div></div>
+  <div id="tt-nav-homologador" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip">Plano Homologador (Alt+2)<div class="tooltip-arrow" data-popper-arrow></div></div>
+  <div id="tt-nav-manual-soat" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip">Manual SOAT · Decreto 2423 (Alt+3)<div class="tooltip-arrow" data-popper-arrow></div></div>
+  <div id="tt-nav-quirurgico" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip">Simulador Quirúrgico (Alt+4)<div class="tooltip-arrow" data-popper-arrow></div></div>
+  <div id="tt-nav-tarifario" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip">Tarifario Circular 047 (Alt+5)<div class="tooltip-arrow" data-popper-arrow></div></div>
+  <div id="tt-nav-manual" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip">Manual de Usuario (Alt+6)<div class="tooltip-arrow" data-popper-arrow></div></div>
+  <div id="tt-nav-spotlight" role="tooltip" class="absolute z-50 invisible inline-block px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg shadow-sm opacity-0 tooltip">Buscador Spotlight (Ctrl+K)<div class="tooltip-arrow" data-popper-arrow></div></div>
+
+  <!-- ================================================================
+       FLOWBITE MODAL: BUSCADOR SPOTLIGHT (CTRL+K)
+       ================================================================ -->
+  <div id="spotlight-modal" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-start pt-16 w-full md:inset-0 h-full bg-slate-950/60 backdrop-blur-sm">
+    <div class="relative p-4 w-full max-w-2xl">
+      <div class="relative bg-white rounded-2xl shadow-2xl border border-slate-200 dark:bg-slate-900 dark:border-slate-700 overflow-hidden">
+        <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-700">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">
+            Buscador Spotlight CUPS · SOAT
+          </h3>
+          <button type="button" id="btn-close-spotlight" class="text-slate-400 hover:bg-slate-200 hover:text-slate-900 rounded-lg text-sm w-8 h-8 inline-flex justify-center items-center dark:hover:bg-slate-800 dark:hover:text-white">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 14 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/></svg>
+          </button>
+        </div>
+        <div class="p-4 space-y-3">
+          <input
+            type="search"
+            id="spotlight-input"
+            placeholder="Escribe código CUPS, código SOAT o palabra clave..."
+            class="bg-slate-50 border border-slate-300 text-slate-900 text-sm font-semibold rounded-xl focus:ring-amber-500 focus:border-amber-500 block w-full p-3"
+          />
+          <div id="spotlight-results" class="max-h-80 overflow-y-auto divide-y divide-slate-200 dark:divide-slate-800"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       FLOWBITE MODAL: FICHA DETALLADA DEL PROCEDIMIENTO
+       ================================================================ -->
+  <div id="detail-modal" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-full bg-slate-950/60 backdrop-blur-sm">
+    <div class="relative p-4 w-full max-w-2xl">
+      <div class="relative bg-white rounded-2xl shadow-2xl border border-slate-200 dark:bg-slate-900 dark:border-slate-700 overflow-hidden">
+        <div class="flex items-center justify-between p-4 bg-[#0F2C59] text-white">
+          <h3 id="detail-modal-title" class="text-base font-extrabold">Ficha Exacta CUPS</h3>
+          <button type="button" id="btn-close-detail" class="text-slate-200 hover:bg-white/15 rounded-lg text-sm w-8 h-8 inline-flex justify-center items-center">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 14 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/></svg>
+          </button>
+        </div>
+        <div id="detail-modal-body" class="p-5 space-y-4 text-sm"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       FLOWBITE DRAWER: LIQUIDADOR RÁPIDO EXACTO
+       ================================================================ -->
+  <div id="liquidador-drawer" class="fixed top-0 right-0 z-50 h-screen p-5 overflow-y-auto transition-transform translate-x-full bg-white w-full max-w-md dark:bg-slate-900 border-s border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col justify-between" tabindex="-1" aria-labelledby="drawer-right-label">
+    <div class="space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700">
+        <h3 id="drawer-right-label" class="text-lg font-extrabold text-slate-900 dark:text-white">
+          Liquidador Rápido Exacto
+        </h3>
+        <button type="button" data-drawer-hide="liquidador-drawer" aria-controls="liquidador-drawer" class="text-slate-400 hover:bg-slate-200 hover:text-slate-900 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center dark:hover:bg-slate-800 dark:hover:text-white">
+          <svg class="w-3 h-3" fill="none" viewBox="0 0 14 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/></svg>
+        </button>
+      </div>
+
+      <div id="drawer-items-list" class="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1"></div>
+    </div>
+
+    <div class="pt-4 border-t border-slate-200 dark:border-slate-700 space-y-3">
+      <div class="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-400">
+        <span>Total UVB</span>
+        <span id="drawer-total-uvb" class="font-mono-num text-sm text-slate-900 dark:text-white">0.00 UVB</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-extrabold text-slate-900 dark:text-white">Total Exacto (COP)</span>
+        <span id="drawer-total-cop" class="font-mono-num text-2xl font-extrabold text-[#0F2C59] dark:text-amber-300">$0.00</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="btn-drawer-clear" class="px-3 py-2.5 text-xs font-bold text-[#9E2A2B] bg-rose-50 hover:bg-rose-100 rounded-xl dark:bg-rose-950/50 dark:text-rose-300">
+          Vaciar
+        </button>
+        <button type="button" id="btn-drawer-export" class="px-3 py-2.5 text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-xl shadow-sm">
+          Exportar Excel (.xlsx)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flowbite Toast Notification -->
+  <div id="app-toast" class="hidden fixed top-16 right-5 z-50 flex items-center gap-3 p-3.5 text-xs font-bold text-white bg-[#0F2C59] rounded-xl shadow-xl border border-amber-400/50" role="alert">
+    <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-400 text-slate-950">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </span>
+    <span id="app-toast-msg">Operación completada</span>
+  </div>
+
+  <!-- Librerías y Scripts Separados -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
